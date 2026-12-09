@@ -9,7 +9,7 @@ from translator import VOICES, translate_clip
 
 load_dotenv()
 
-LANGUAGES = [name.capitalize() for name in VOICES]  # the six languages TTS-1 speaks
+LANGUAGES = [name.capitalize() for name in VOICES]  # six of the 25 languages TTS-1.1 speaks; add more in translator.VOICES
 
 with gr.Blocks(title="AI voice translator") as demo:
     gr.Markdown("## AI voice translator\nSpeak, pick a language, and hear the translation.")

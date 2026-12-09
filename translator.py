@@ -3,7 +3,7 @@
 1. AssemblyAI STT 3.7 Realtime transcribes the clip over the streaming API.
 2. The llm_gateway connection parameter translates each final turn on the
    same WebSocket (LLM Gateway, one LLMGatewayResponse per turn).
-3. AssemblyAI TTS-1 speaks the translation and returns a WAV file.
+3. AssemblyAI TTS-1.1 speaks the translation and returns a WAV file.
 """
 
 import os
@@ -154,8 +154,10 @@ def transcribe_and_translate(pcm: bytes, target_language: str) -> tuple[str, str
     return transcript, translation
 
 
-# The default AssemblyAI voice for each language TTS-1 speaks
+# The default AssemblyAI voice for each target language the app offers
 # (https://www.assemblyai.com/docs/tts/voices#the-default-voice).
+# TTS-1.1 speaks 25 languages; this app offers six. To add one, add its
+# language name and a voice ID from the voice library to this map.
 VOICES = {
     "english": "aai-kyla",
     "spanish": "aai-antonioluis",
@@ -167,7 +169,7 @@ VOICES = {
 
 
 def speak(text: str, language: str, voice_id: str | None = None) -> str:
-    """Speak text with AssemblyAI TTS-1 and return the path of a WAV file."""
+    """Speak text with AssemblyAI TTS-1.1 and return the path of a WAV file."""
     config = aai.TTSConfig(
         voice_id=voice_id or VOICES[language],
         language=language,
