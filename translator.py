@@ -159,7 +159,7 @@ def transcribe_and_translate(pcm: bytes, target_language: str) -> tuple[str, str
 # TTS-1.1 speaks 25 languages; this app offers six. To add one, add its
 # language name and a voice ID from the voice library to this map.
 VOICES = {
-    "english": "aai-kyla",
+    "english": "aai-montgomery",
     "spanish": "aai-antonioluis",
     "french": "aai-donatien",
     "german": "aai-magdalena",

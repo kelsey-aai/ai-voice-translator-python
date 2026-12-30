@@ -155,7 +155,7 @@ def test_cloned_voice_overrides_default(monkeypatch):
     translator.speak("Bonjour.", "french", "my-cloned-voice")
     assert FakeTTS.calls[-1][1].voice_id == "my-cloned-voice"
     translator.speak("Hi.", "english")
-    assert FakeTTS.calls[-1][1].voice_id == "aai-kyla"
+    assert FakeTTS.calls[-1][1].voice_id == "aai-montgomery"
 
 
 def test_gradio_apps_build():
